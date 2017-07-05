@@ -5,8 +5,8 @@
 - [1. Prerequisites](#1-prerequisites)
 - [2. Add Tapdaq ANE to your Adobe AIR project](#2-add-tapdaq-ane-to-your-adobe-air-project)
 - [2a. Adapters](#2a-adapters)
-- [2b. Android](#2a-android)
-- [2c. iOS](#2b.ios)
+- [2b. Android Specific Steps](#2a-android-specific-steps)
+- [2c. iOS Specific Steps](#2b.ios-specific-steps)
 - [3. Initialise Tapdaq](#3-initialise-tapdaq)
 - [4. Display an advert](#4-display-an-advert)
 
@@ -32,18 +32,18 @@ To use the adapters, after enabling mediation services in Tapdaq dashboard add t
 
 ```xml
  <extensions>
+ 	<extensionID>com.tapdaq.ane.TapdaqAdColony</extensionID>
         <extensionID>com.tapdaq.ane.TapdaqAdMob</extensionID>
+	<extensionID>com.tapdaq.ane.TapdaqAppLovin</extensionID>
+	<extensionID>com.tapdaq.ane.TapdaqChartboost</extensionID>
+	<extensionID>com.tapdaq.ane.TapdaqFacebook</extensionID>
         <extensionID>com.tapdaq.ane.TapdaqTapjoy</extensionID>
+	<extensionID>com.tapdaq.ane.TapdaqUnityAds</extensionID>
         <extensionID>com.tapdaq.ane.TapdaqVungle</extensionID>
-        <extensionID>com.tapdaq.ane.TapdaqChartboost</extensionID>
-        <extensionID>com.tapdaq.ane.TapdaqAppLovin</extensionID>
-        <extensionID>com.tapdaq.ane.TapdaqAdColony</extensionID>
-        <extensionID>com.tapdaq.ane.TapdaqFacebook</extensionID>
-        <extensionID>com.tapdaq.ane.TapdaqUnityAds</extensionID>
     </extensions>
 ```
 
-## 2b. Android
+## 2b. Android Specific Steps
 Inside your application descriptor, add this to android manifest additions:
 
 ```groovy
@@ -53,6 +53,7 @@ Inside your application descriptor, add this to android manifest additions:
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
 
+    <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version" />
     <application>
         ...
 
@@ -63,7 +64,46 @@ Inside your application descriptor, add this to android manifest additions:
                 
         <!-- Cross Promo -->
         <activity android:name="com.tapdaq.sdk.TMInterstitialActivity" />
+		
+	<!-- AdColony Adapter -->
+        <activity android:name="com.adcolony.sdk.AdColonyInterstitialActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:hardwareAccelerated="true"/>
 
+        <activity android:name="com.adcolony.sdk.AdColonyAdViewActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:hardwareAccelerated="true"/>
+	    
+	<!-- Applovin Adapter -->
+	<activity android:name="com.applovin.adview.AppLovinInterstitialActivity" />
+	<activity android:name="com.applovin.adview.AppLovinConfirmationActivity" />
+
+	<!-- Chartboost Adapter -->
+	<activity
+	    android:name="com.chartboost.sdk.CBImpressionActivity"
+	    android:configChanges="keyboardHidden|orientation|screenSize"
+	    android:excludeFromRecents="true"
+	    android:hardwareAccelerated="true"
+	    android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
+
+	<!-- Tapjoy Adapter -->
+	<activity
+	    android:name="com.tapjoy.TJAdUnitActivity"
+	    android:configChanges="orientation|keyboardHidden|screenSize"
+	    android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"
+	    android:hardwareAccelerated="true" />
+	<activity
+	    android:name="com.tapjoy.mraid.view.ActionHandler"
+	    android:configChanges="orientation|keyboardHidden|screenSize" />
+	<activity
+	    android:name="com.tapjoy.mraid.view.Browser"
+	    android:configChanges="orientation|keyboardHidden|screenSize" />
+
+	<activity
+	    android:name="com.tapjoy.TJContentActivity"
+	    android:configChanges="orientation|keyboardHidden|screenSize"
+	    android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+	    
         <!-- Unity Ads Adapter -->
         <activity android:name="com.unity3d.ads.adunit.AdUnitActivity"/>
         <activity android:name="com.unity3d.ads.adunit.AdUnitSoftwareActivity"/>
@@ -72,12 +112,6 @@ Inside your application descriptor, add this to android manifest additions:
         <activity android:name="com.vungle.sdk.VungleAdvert"
             android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
             android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"/>
-
-        <!-- Facebook -->
-        <activity
-             android:name="com.facebook.ads.InterstitialAdActivity"
-             android:configChanges="keyboardHidden|orientation|screenSize" />
-
     </application>
 </manifest>
 ```
