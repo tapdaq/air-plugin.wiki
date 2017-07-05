@@ -41,6 +41,10 @@ D/AdSettings: Test mode device hash: 441g39532c1fy296e2840753c9c217b0
 [FBAudienceNetworkLog/FBAdSettings:133 thread:1] Test mode device hash: 0aaea61262f466eedc5efacf191bd33a321e676c
 ```
 
+## Need help?
+
+If you are having any problems integrating, feel free to contact us on [support@tapdaq.com](mailto:support@tapdaq.com) and we will be more than happy to help.
+
 ## What's next?
 
 Now that you have successfully tested the ad networks that you wish to mediate, what would you like to do next?
