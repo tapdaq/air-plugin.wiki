@@ -98,5 +98,5 @@ Now that you have successfully integrated a native ad into your app, what would 
 
 - [[Integrate an interstitial ad|Interstitial]]
 - [[Integrate a banner ad|Banner]]
-- [[View the full list of delegate methods|Advanced]]
+- [[View the full list of callbacks|Advanced]]
 - [[Test your setup in the mediation debugger|Debugging]]
