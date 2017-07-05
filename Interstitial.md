@@ -82,5 +82,5 @@ Now that you have successfully integrated an interstitial into your app, what wo
 
 - [[Integrate a banner ad|Banner]]
 - [[Integrate a native ad|Native Ads]]
-- [[View the full list of listeners|Advanced]]
+- [[View the full list of callbacks|Advanced]]
 - [[Test your setup in the mediation debugger|Debugging]]
