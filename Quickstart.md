@@ -5,8 +5,8 @@
 - [1. Prerequisites](#1-prerequisites)
 - [2. Add Tapdaq ANE to your Adobe AIR project](#2-add-tapdaq-ane-to-your-adobe-air-project)
 - [2a. Adapters](#2a-adapters)
-- [2b. Android Specific Steps](#2a-android-specific-steps)
-- [2c. iOS Specific Steps](#2b-ios-specific-steps)
+- [2b. Android Specific Steps](#2b-android-specific-steps)
+- [2c. iOS Specific Steps](#2c-ios-specific-steps)
 - [3. Initialise Tapdaq](#3-initialise-tapdaq)
 - [4. Display an advert](#4-display-an-advert)
 
