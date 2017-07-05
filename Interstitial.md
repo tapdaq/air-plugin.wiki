@@ -81,8 +81,6 @@ If you are having any problems integrating, feel free to contact us on [support@
 Now that you have successfully integrated an interstitial into your app, what would you like to do next?
 
 - [[Integrate a banner ad|Banner]]
-- [[Integrate a video ad|Video]]
-- [[Integrate a rewarded video ad|Rewarded Video]]
 - [[Integrate a native ad|Native Ads]]
-- [[View the full list of listeners|Advanced#interstitial-listeners]]
+- [[View the full list of listeners|Advanced]]
 - [[Test your setup in the mediation debugger|Debugging]]
