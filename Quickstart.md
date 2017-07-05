@@ -199,6 +199,8 @@ After the event `onTapdaqInitialized` is received you can load and display ads.
 To display an advert, please click on one of the following guides.
 
 - [[Interstitial]]
+- [[Video]]
+- [[Rewarded Video]]
 - [[Banner]]
 - [[Native Ads]]
 
