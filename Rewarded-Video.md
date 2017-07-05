@@ -5,6 +5,7 @@
 - [1. Register a placement tag](#1-register-a-placement-tag)
 - [2. Load the interstitial](#2-load-the-interstitial)
 - [3. Display the interstitial](#3-display-the-interstitial)
+- [4. Reward the user](#4-reward-the-user)
 
 Interstitials are full-screen visuals that appear inside your application.
 
@@ -62,6 +63,14 @@ In case an interstitial was not ready to display then not available event will b
 TapdaqAdEvent.NOT_AVAILABLE
 ```
 
+## 4. Reward the user
+```actionscript
+private function setupListener() {
+  _tapdaq.addEventListener(TapdaqAdEvent.DID_VERIFY, onAdEvent);
+}
+private function onAdEvent(event:TapdaqAdEvent):void {
+    
+}
 ## Need help?
 
 If you are having any problems integrating, feel free to contact us on [support@tapdaq.com](mailto:support@tapdaq.com) and we will be more than happy to help.
