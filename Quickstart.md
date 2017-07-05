@@ -116,7 +116,7 @@ Inside your application descriptor, add this to android manifest additions:
 </manifest>
 ```
 
-## 2c. iOS
+## 2c. iOS Specific Steps
 Inside your application descriptor, add this to iOS plist:
 
 ```groovy
