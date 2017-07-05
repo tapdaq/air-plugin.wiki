@@ -114,3 +114,7 @@ private function onNativeAdData(event:TapdaqNativeAdDataEvent):void {
 | TDNativeAdType5x1Large   | 1800  | 360    |
 | TDNativeAdType5x1Medium  | 900   | 180    |
 | TDNativeAdType5x1Small   | 360   | 72     |
+
+## Need help?
+
+If you are having any problems integrating, feel free to contact us on [support@tapdaq.com](mailto:support@tapdaq.com) and we will be more than happy to help.
