@@ -64,12 +64,14 @@ TapdaqAdEvent.NOT_AVAILABLE
 ```
 
 ## 4. Reward the user
+Listen for the *DID_VERIFY* event to ensure the user has earned the reward.
 ```actionscript
 private function setupListener() {
-  _tapdaq.addEventListener(TapdaqAdEvent.DID_VERIFY, onAdEvent);
+  _tapdaq.addEventListener(TapdaqAdEvent.DID_VERIFY, onDidVerifyEvent);
 }
-private function onAdEvent(event:TapdaqAdEvent):void {
-    
+private function onDidVerifyEvent(event:TapdaqVerifyAdEvent):void {
+	var rewardCurrency = event.rewardName;
+	var rewardAmmount = event.rewardAmount;
 }
 ```
 
