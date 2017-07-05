@@ -5,7 +5,6 @@
 - [1. Register a placement tag](#1-register-a-placement-tag)
 - [2. Load the interstitial](#2-load-the-interstitial)
 - [3. Display the interstitial](#3-display-the-interstitial)
-- [4. Load another interstitial on close](#4-load-another-interstitial-on-close)
 
 Interstitials are full-screen visuals that appear inside your application.
 
