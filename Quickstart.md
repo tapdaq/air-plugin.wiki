@@ -4,8 +4,9 @@
 
 - [1. Prerequisites](#1-prerequisites)
 - [2. Add Tapdaq ANE to your Adobe AIR project](#2-add-tapdaq-ane-to-your-adobe-air-project)
-- [2a. Android](#2a-android)
-- [2b. iOS](#2b.ios)
+- [2a. Adapters](#2a-adapters)
+- [2b. Android](#2a-android)
+- [2c. iOS](#2b.ios)
 - [3. Initialise Tapdaq](#3-initialise-tapdaq)
 - [4. Display an advert](#4-display-an-advert)
 
@@ -25,7 +26,24 @@ Inside your application descriptor specify the ANE:
 </extensions>
 ```
 
-## 2a. Android
+# 2a. Adapters
+
+To use the adapters, after enabling mediation services in Tapdaq dashboard add the appropriate adapter ANEs to your project by adding them to the project dependencies and adding appropriate extension IDs to your descriptor file:
+
+```xml
+ <extensions>
+        <extensionID>com.tapdaq.ane.TapdaqAdMob</extensionID>
+        <extensionID>com.tapdaq.ane.TapdaqTapjoy</extensionID>
+        <extensionID>com.tapdaq.ane.TapdaqVungle</extensionID>
+        <extensionID>com.tapdaq.ane.TapdaqChartboost</extensionID>
+        <extensionID>com.tapdaq.ane.TapdaqAppLovin</extensionID>
+        <extensionID>com.tapdaq.ane.TapdaqAdColony</extensionID>
+        <extensionID>com.tapdaq.ane.TapdaqFacebook</extensionID>
+        <extensionID>com.tapdaq.ane.TapdaqUnityAds</extensionID>
+    </extensions>
+```
+
+## 2b. Android
 Inside your application descriptor, add this to android manifest additions:
 
 ```groovy
@@ -64,7 +82,7 @@ Inside your application descriptor, add this to android manifest additions:
 </manifest>
 ```
 
-## 2b. iOS
+## 2c. iOS
 Inside your application descriptor, add this to iOS plist:
 
 ```groovy
