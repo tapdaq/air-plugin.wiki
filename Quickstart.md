@@ -200,8 +200,6 @@ To display an advert, please click on one of the following guides.
 
 - [[Interstitial]]
 - [[Banner]]
-- [[Video]]
-- [[Rewarded Video]]
 - [[Native Ads]]
 
 You can test that each ad network has been integrated correctly by visiting the [[Mediation Debugger]] page.
