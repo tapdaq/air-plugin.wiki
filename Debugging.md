@@ -3,7 +3,7 @@
 #### Contents
 
 - [1. Display Debugger](#1-display-debugger)
-- [2. Adding test devices](#2-adding-test-devices
+- [2. Adding test devices](#2-adding-test-devices)
 
 ## 1. Display Debugger
 
