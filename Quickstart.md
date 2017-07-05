@@ -173,7 +173,7 @@ config.withPlacementTagSupport(placements);
 _tapdaq = Tapdaq.init(config);
 
 // add event listeners
-_tapdaq.addEventListener(TapdaqEvent.DID_INITIALISE, onTapdaqInitialised);
+_tapdaq.addEventListener(TapdaqEvent.DID_INITIALIZE, onTapdaqInitialized);
 _tapdaq.addEventListener(TapdaqAdEvent.AD_LOADED, onAdEvent);
 _tapdaq.addEventListener(TapdaqAdEvent.WILL_DISPLAY, onAdEvent);
 _tapdaq.addEventListener(TapdaqAdEvent.DID_DISPLAY, onAdEvent);
@@ -192,7 +192,7 @@ _tapdaq.addEventListener(TapdaqAdEvent.ON_REJECTED, onAdEvent);
 _tapdaq.addEventListener(TapdaqNativeAdDataEvent.AD_DATA, onNativeAdData);	
 ```
 
-After the event `onTapdaqInitialised` is received you can load and display ads.
+After the event `onTapdaqInitialized` is received you can load and display ads.
 
 ## 4. Display an advert
 
