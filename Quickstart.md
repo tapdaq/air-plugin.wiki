@@ -46,7 +46,7 @@ To use the adapters, after enabling mediation services in Tapdaq dashboard add t
 ## 2b. Android Specific Steps
 Inside your application descriptor, add this to android manifest additions:
 
-```groovy
+```xml
 <manifest android:installLocation="auto">
 
     <uses-permission android:name="android.permission.INTERNET" />
@@ -119,7 +119,7 @@ Inside your application descriptor, add this to android manifest additions:
 ## 2c. iOS Specific Steps
 Inside your application descriptor, add this to iOS plist:
 
-```groovy
+```xml
 <key>LSApplicationQueriesSchemes</key>
 <array>
     <string>fb</string>
