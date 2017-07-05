@@ -1,10 +1,19 @@
-This document describes the process of adding the Tapdaq ANE to your Adobe AIR project, initialising it and then goes on to display an interstitial.
+# Installation of the AIR SDK
 
-# Prerequisites
+#### Contents
+
+- [1. Prerequisites](#1-prerequisites)
+- [2. Add Tapdaq ANE to your Adobe AIR project](#2-add-tapdaq-ane-to-your-adobe-air-project)
+- [2a. Android](#2a-android)
+- [2b. iOS](#2b.ios)
+- [3. Initialise Tapdaq](#3-initialise-tapdaq)
+- [4. Display an advert](#4-display-an-advert)
+
+## 1. Prerequisites
 
 Adobe AIR SDK **23.0** or greater is required
 
-# Add Tapdaq ANE to your Adobe AIR project
+## 2. Add Tapdaq ANE to your Adobe AIR project
 
 Add `Tapdaq.ane` to your project dependencies
 
@@ -16,6 +25,7 @@ Inside your application descriptor specify the ANE:
 </extensions>
 ```
 
+## 2a. Android
 Inside your application descriptor, add this to android manifest additions:
 
 ```groovy
@@ -54,6 +64,7 @@ Inside your application descriptor, add this to android manifest additions:
 </manifest>
 ```
 
+## 2b. iOS
 Inside your application descriptor, add this to iOS plist:
 
 ```groovy
@@ -92,7 +103,7 @@ Inside your application descriptor, add this to iOS plist:
 
 You are now ready to use Tapdaq ANE in your project.
 
-# Initialise Tapdaq
+## 3. Initialise Tapdaq
 
 ```actionscript
 // create a config
@@ -131,25 +142,18 @@ _tapdaq.addEventListener(TapdaqNativeAdDataEvent.AD_DATA, onNativeAdData);
 
 After the event `onTapdaqInitialised` is received you can load and display ads.
 
-# Load interstitial
+## 4. Display an advert
 
-Before display, it is required to load the interstitial:
+To display an advert, please click on one of the following guides.
 
-```actionscript
-_tapdaq.loadInterstitial(TapdaqAdType.STATIC_INTERSTITIAL, TapdaqPlacementTag.TDPTagMainMenu);
-```
-In this example we are loading  the static interstitial with the `TDPTagMainMenu` placement tag.
+- [[Interstitial]]
+- [[Banner]]
+- [[Video]]
+- [[Rewarded Video]]
+- [[Native Ads]]
 
-You can use any of the default placement tags in the `TapdaqPlacementTag` or create custom ones using:
-`TapdaqPlacementTag.fromValue("custom_tag");`
+You can test that each ad network has been integrated correctly by visiting the [[Mediation Debugger]] page.
 
-After `TapdaqAdEvent.AD_LOADED` event, the interstitial can be displayed
+## Need help?
 
-
-# Display interstitial
-
-After the interstitial is loaded, you can display the interstitial with the same placement tag:
-
-```actionscript
-_tapdaq.showInterstitial(TapdaqAdType.STATIC_INTERSTITIAL, TapdaqPlacementTag.TDPTagMainMenu);
-```
+If you are having any problems integrating, feel free to contact us on [support@tapdaq.com](mailto:support@tapdaq.com) and we will be more than happy to help.
