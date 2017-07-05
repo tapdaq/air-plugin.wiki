@@ -22,11 +22,11 @@ Called immediately after the SDK is ready to begin loading adverts.
 
 ```actionscript
 private function setupListeners() {
-  _tapdaq.addEventListener(TapdaqEvent.DID_INITIALISE, onTapdaqInitialised);
+  _tapdaq.addEventListener(TapdaqEvent.DID_INITIALIZE, onTapdaqInitialized);
 }
 
-private function onTapdaqInitialised(event:TapdaqEvent):void {
-		//Tapdaq is now initialised
+private function onTapdaqInitialized(event:TapdaqEvent):void {
+		//Tapdaq is now initialized
 }
 ```
 
@@ -44,25 +44,33 @@ private function onAdEvent(event:TapdaqAdEvent):void {
 }
 ```
 
-**About to display an advert**
+**Displaying an advert**
 ```actionscript
-
 private function setupListeners() {
   _tapdaq.addEventListener(TapdaqAdEvent.WILL_DISPLAY, onAdEvent);
   _tapdaq.addEventListener(TapdaqAdEvent.DID_DISPLAY, onAdEvent);
   _tapdaq.addEventListener(TapdaqAdEvent.DID_CLICK, onAdEvent);
   _tapdaq.addEventListener(TapdaqAdEvent.DID_CLOSE, onAdEvent);
   _tapdaq.addEventListener(TapdaqAdEvent.DID_FAIL_TO_LOAD, onAdEvent);
-  _tapdaq.addEventListener(TapdaqAdEvent.DID_COMPLETE, onAdEvent);
-  _tapdaq.addEventListener(TapdaqAdEvent.DID_ENGAGEMENT, onAdEvent);
-  _tapdaq.addEventListener(TapdaqAdEvent.DID_REACH_LIMIT, onAdEvent);
-  _tapdaq.addEventListener(TapdaqAdEvent.DID_FAIL, onAdEvent);
-  _tapdaq.addEventListener(TapdaqAdEvent.ON_USER_DECLINED, onAdEvent);
-  _tapdaq.addEventListener(TapdaqAdEvent.DID_VERIFY, onAdEvent);
-  _tapdaq.addEventListener(TapdaqAdEvent.ON_REJECTED, onAdEvent);
 }
 private function onAdEvent(event:TapdaqAdEvent):void {
     
+}
+```
+
+## Rewarded Video Callbacks
+Rewarded Video Ads use additional callbacks to validate rewards.
+```actionscript
+private function setupListeners() {
+  _tapdaq.addEventListener(TapdaqAdEvent.ON_USER_DECLINED, onAdEvent);
+  _tapdaq.addEventListener(TapdaqAdEvent.DID_VERIFY, onDidVerifyEvent);
+}
+private function onAdEvent(event:TapdaqAdEvent):void {
+    
+}
+
+private function onDidVerifyEvent(event:TapdaqVerifyAdEvent):void {
+
 }
 ```
 
