@@ -1,4 +1,4 @@
-# Video
+# Rewarded Video
 
 #### Contents
 
