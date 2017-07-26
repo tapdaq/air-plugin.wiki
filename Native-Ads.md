@@ -97,6 +97,8 @@ If you are having any problems integrating, feel free to contact us on [support@
 Now that you have successfully integrated a native ad into your app, what would you like to do next?
 
 - [[Integrate an interstitial ad|Interstitial]]
+- [[Integrate a video ad|Video]]
+- [[Integrate a rewarded video ad|Rewarded Video]]
 - [[Integrate a banner ad|Banner]]
 - [[View the full list of callbacks|Advanced]]
 - [[Test your setup in the mediation debugger|Debugging]]
