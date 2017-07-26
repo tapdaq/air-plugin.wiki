@@ -48,8 +48,11 @@ Inside your application descriptor, add this to android manifest additions:
 
 ```xml
 <manifest android:installLocation="auto">
-
+    
+    <!-- Required by Tapdaq -->
     <uses-permission android:name="android.permission.INTERNET" />
+    
+    <!-- Optional for Tapdaq -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
 
@@ -98,7 +101,6 @@ Inside your application descriptor, add this to android manifest additions:
 	<activity
 	    android:name="com.tapjoy.mraid.view.Browser"
 	    android:configChanges="orientation|keyboardHidden|screenSize" />
-
 	<activity
 	    android:name="com.tapjoy.TJContentActivity"
 	    android:configChanges="orientation|keyboardHidden|screenSize"
