@@ -73,6 +73,8 @@ If you are having any problems integrating, feel free to contact us on [support@
 Now that you have successfully integrated a banner into your app, what would you like to do next?
 
 - [[Integrate a interstitial ad|Interstitial]]
+- [[Integrate a video ad|Video]]
+- [[Integrate a rewarded video ad|Rewarded Video]]
 - [[Integrate a native ad|Native Ads]]
 - [[View the full list of delegate methods|Advanced]]
 - [[Test your setup in the mediation debugger|Debugging]]
