@@ -7,7 +7,7 @@
 - [3. Get the native ad](#3-get-the-native-ad)
 - [4. Sending the impression and click](#4-sending-the-impression-and-click)
 
-# 1. Register a placement tag
+## 1. Register a placement tag
 
 For your app to receive any cross promo ads, the app must specify which CreativeTypes for each tag it uses when initialising the SDK.
 
@@ -27,7 +27,7 @@ config.withPlacementTagSupport(placements);
 _tapdaq = Tapdaq.init(config);
 ```
 
-# 2. Load the native ad
+## 2. Load the native ad
 
 First we have to load the native ad:
 
@@ -37,7 +37,7 @@ _tapdaq.loadNativeAd(TapdaqCreativeType.SQUARE_SMALL, TapdaqPlacementTag.TDPTagM
 
 We should receive the `TapdaqAdEvent.AD_LOADED` event
 
-# 3. Get the native ad
+## 3. Get the native ad
 
 First we have to make sure we have the listener for the native ad data:
 ```actionscript
@@ -74,7 +74,7 @@ private function onNativeAdData(event:TapdaqNativeAdDataEvent):void {
 }
 ```
 
-# 4. Sending the impression and click
+## 4. Sending the impression and click
 
 When you display a Native Ad you should call triggerDisplay() on the received native ad for the impression to register:
 
