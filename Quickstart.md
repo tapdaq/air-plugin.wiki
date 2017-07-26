@@ -204,7 +204,7 @@ To display an advert, please click on one of the following guides.
 - [[Banner]]
 - [[Native Ads]]
 
-You can test that each ad network has been integrated correctly by visiting the [[Debugger]] page.
+You can test that each ad network has been integrated correctly by visiting the [[Debugging]] page.
 
 ## Need help?
 
