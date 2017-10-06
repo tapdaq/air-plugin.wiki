@@ -42,10 +42,15 @@ and resourced should be placed at root folder.
 We could recommend to create the following folders structure in your project and add resources folder
 
 resources ---
+
           Frameworks
+
                   Framework1.framework
+
                   Framework2.Framework
+
           Framework2.bundle
+          
 
 ![How to add frameworks and resources to your project](images/image2.png)
 
