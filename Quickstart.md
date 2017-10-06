@@ -2,56 +2,94 @@
 
 #### Contents
 
-- [1. Prerequisites](#1-prerequisites)
-- [2. Add Tapdaq ANE to your Adobe AIR project](#2-add-tapdaq-ane-to-your-adobe-air-project)
-- [2a. Adapters](#2a-adapters)
-- [2b. Android Specific Steps](#2b-android-specific-steps)
-- [2c. iOS Specific Steps](#2c-ios-specific-steps)
-- [3. Initialise Tapdaq](#3-initialise-tapdaq)
-- [4. Display an advert](#4-display-an-advert)
+- [1. Requirements](#1-requirements)
+- [2. Preparing Air SDK](#2-preparing-air-sdk)
+- [3. Installation](#3-intallation)
+- [3a. Android Specific Steps](#3b-android-specific-steps)
+- [3b. iOS Specific Steps](32c-ios-specific-steps)
+- [4. Initialise Tapdaq](#4-initialise-tapdaq)
+- [5. Display an advert](#5-display-an-advert)
+- [6. Test project](#6-test-project)
 
-## 1. Prerequisites
+## 1. Requirements
 
-Adobe AIR SDK **23.0** or greater is required
+Adobe Air SDK **23.0** or greater is required for Android applications
+and **27.0** for iOS applications.
+New version of Tapdaq Air SDK has new shared frameworks included into providing ANEs,
+so we require an Adobe Air SDK **27.0** to build projects.
 
-## 2. Add Tapdaq ANE to your Adobe AIR project
+## 2. Preparing Air SDK
 
-Add `Tapdaq.ane` to your project dependencies
+To compile your application with Tapdaq Air SDK you need to update your local Air SDK with the following frameworks:
+- FileProvider.framework
+- FileProviderUI.framework
+- ISSurface.framework
 
-Inside your application descriptor specify the ANE:
+Just copy them from your iOS SDK and put under AIR_SDK_HOME/lib/aot/stub.
+
+## 3. Installation
+
+Add required ANEs to your project.
+
+![How to add ANEs to your project](images/image1.png)
+
+Please note,  `TapdaqGoogle` is Android only ANE! It has all Google Play Services libraries and resources.
+We externalised them into standalone ANE to avoid conflicts with other ANEs in your project.
+Add this ANE by default but later you could remove it when add new ANEs with inbuilt Google Play Services.
+
+For *iOS* version you need to add required Frameworks and Resources. Frameworks should be added to `Frameworks` folder
+and resourced should be placed at root folder.
+We could recommend to create the following folders structure in your project and add resources folder
+
+resources ---
+          Frameworks
+                  Framework1.framework
+                  Framework2.Framework
+          Framework2.bundle
+
+![How to add frameworks and resources to your project](images/image2.png)
+
+`Tapjoy` network requires both - framework and resources bundle.
+
+
+Inside your application descriptor specify ANEs your added to the project
 
 ```xml
 <extensions>
-        <extensionID>com.tapdaq.ane.Tapdaq</extensionID>
+    <extensionID>com.tapdaq.airsdk</extensionID>
+    <extensionID>com.tapdaq.airsdk.google</extensionID>
+    <extensionID>com.tapdaq.airsdk.admob</extensionID>
+    <extensionID>com.tapdaq.airsdk.chartboost</extensionID>
+    <extensionID>com.tapdaq.airsdk.applovin</extensionID>
+    <extensionID>com.tapdaq.airsdk.adcolony</extensionID>
+    <extensionID>com.tapdaq.airsdk.hyprmx</extensionID>
+    <extensionID>com.tapdaq.airsdk.inmobi</extensionID>
+    <extensionID>com.tapdaq.airsdk.ironsource</extensionID>
+    <extensionID>com.tapdaq.airsdk.unity</extensionID>
+    <extensionID>com.tapdaq.airsdk.vungle</extensionID>
+    <extensionID>com.tapdaq.airsdk.tapjoy</extensionID>
+    <extensionID>com.tapdaq.airsdk.fan</extensionID>
 </extensions>
 ```
 
-# 2a. Adapters
+Don't forget to enable mediation services in Tapdaq dashboard after adding them to the project and the application descriptor.
 
-To use the adapters, after enabling mediation services in Tapdaq dashboard add the appropriate adapter ANEs to your project by adding them to the project dependencies and adding appropriate extension IDs to your descriptor file:
+`com.tapdaq.airsdk` - is the Core ANE which enables Tapdaq platform.
 
-```xml
- <extensions>
- 	<extensionID>com.tapdaq.ane.TapdaqAdColony</extensionID>
-        <extensionID>com.tapdaq.ane.TapdaqAdMob</extensionID>
-	<extensionID>com.tapdaq.ane.TapdaqAppLovin</extensionID>
-	<extensionID>com.tapdaq.ane.TapdaqChartboost</extensionID>
-	<extensionID>com.tapdaq.ane.TapdaqFacebook</extensionID>
-        <extensionID>com.tapdaq.ane.TapdaqTapjoy</extensionID>
-	<extensionID>com.tapdaq.ane.TapdaqUnityAds</extensionID>
-        <extensionID>com.tapdaq.ane.TapdaqVungle</extensionID>
-    </extensions>
-```
+`com.tapdaq.airsdk.google` - Google Play Services dependencies in one ANE. Use them by default and remove when you have duplicating
+ANEs.
 
-## 2b. Android Specific Steps
+Other ANEs are related to each own Ad Network.
+
+## 3a. Android Specific Steps
 Inside your application descriptor, add this to android manifest additions:
 
 ```xml
 <manifest android:installLocation="auto">
-    
+
     <!-- Required by Tapdaq -->
     <uses-permission android:name="android.permission.INTERNET" />
-    
+
     <!-- Optional for Tapdaq -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
@@ -64,11 +102,11 @@ Inside your application descriptor, add this to android manifest additions:
         <activity android:name="com.tapdaq.sdk.TMTestActivity" />
         <activity android:name="com.tapdaq.sdk.TMTestNativeActivity"/>
         <activity android:name="com.google.android.gms.ads.AdActivity" android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize" android:theme="@android:style/Theme.Translucent"/>
-                
+
         <!-- Cross Promo -->
         <activity android:name="com.tapdaq.sdk.TMInterstitialActivity" />
-		
-	<!-- AdColony Adapter -->
+
+	<!-- AdColony -->
         <activity android:name="com.adcolony.sdk.AdColonyInterstitialActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
             android:hardwareAccelerated="true"/>
@@ -76,12 +114,12 @@ Inside your application descriptor, add this to android manifest additions:
         <activity android:name="com.adcolony.sdk.AdColonyAdViewActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
             android:hardwareAccelerated="true"/>
-	    
-	<!-- Applovin Adapter -->
+
+	<!-- Applovin -->
 	<activity android:name="com.applovin.adview.AppLovinInterstitialActivity" />
 	<activity android:name="com.applovin.adview.AppLovinConfirmationActivity" />
 
-	<!-- Chartboost Adapter -->
+	<!-- Chartboost -->
 	<activity
 	    android:name="com.chartboost.sdk.CBImpressionActivity"
 	    android:configChanges="keyboardHidden|orientation|screenSize"
@@ -89,7 +127,7 @@ Inside your application descriptor, add this to android manifest additions:
 	    android:hardwareAccelerated="true"
 	    android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
 
-	<!-- Tapjoy Adapter -->
+	<!-- Tapjoy -->
 	<activity
 	    android:name="com.tapjoy.TJAdUnitActivity"
 	    android:configChanges="orientation|keyboardHidden|screenSize"
@@ -105,21 +143,79 @@ Inside your application descriptor, add this to android manifest additions:
 	    android:name="com.tapjoy.TJContentActivity"
 	    android:configChanges="orientation|keyboardHidden|screenSize"
 	    android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-	    
-        <!-- Unity Ads Adapter -->
+
+        <!-- Unity Ads -->
         <activity android:name="com.unity3d.ads.adunit.AdUnitActivity"/>
         <activity android:name="com.unity3d.ads.adunit.AdUnitSoftwareActivity"/>
 
-        <!-- Vungle Adapter -->
+        <!-- Vungle -->
         <activity android:name="com.vungle.sdk.VungleAdvert"
             android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
             android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"/>
     </application>
+
+    <!-- IronSource -->
+               <activity
+                   android:name="com.ironsource.sdk.controller.ControllerActivity"
+                   android:configChanges="orientation|screenSize"
+                   android:hardwareAccelerated="true" />
+               <activity
+                   android:name="com.ironsource.sdk.controller.InterstitialActivity"
+                   android:configChanges="orientation|screenSize"
+                   android:hardwareAccelerated="true"
+                   android:theme="@android:style/Theme.Translucent" />
+               <activity
+                   android:name="com.ironsource.sdk.controller.OpenUrlActivity"
+                   android:configChanges="orientation|screenSize"
+                   android:hardwareAccelerated="true"
+                   android:theme="@android:style/Theme.Translucent" />
+
+     <!-- HyprMX -->
+    <activity android:name="com.tapdaq.adapters.TMHyprMXActivity"/>
+    <activity
+        android:name="com.hyprmx.android.sdk.activity.HyprMXOfferViewerActivity"
+        android:hardwareAccelerated="true"
+        android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
+        android:label="HyprMX SDK"
+        android:launchMode="singleTop"
+        android:theme="@android:style/Theme.NoTitleBar.Fullscreen"/>
+    <activity
+        android:name="com.hyprmx.android.sdk.activity.HyprMXRequiredInformationActivity"
+        android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
+        android:theme="@android:style/Theme.NoTitleBar.Fullscreen"/>
+    <activity
+        android:name="com.hyprmx.android.sdk.activity.HyprMXNoOffersActivity"
+        android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
+        android:theme="@android:style/Theme.NoTitleBar.Fullscreen"/>
+    <activity
+        android:name="com.hyprmx.android.sdk.videoplayer.HyprMXVideoPlayerActivity"
+        android:hardwareAccelerated="true"
+        android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
+        android:theme="@android:style/Theme.NoTitleBar.Fullscreen"/>
+
+        <!-- InMobi -->
+    <activity
+        android:name="com.inmobi.rendering.InMobiAdActivity"
+        android:configChanges="keyboardHidden|orientation|keyboard|smallestScreenSize|screenSize|screenLayout"
+        android:hardwareAccelerated="true"
+        android:resizeableActivity="false"
+        android:theme="@android:style/Theme.NoTitleBar"
+         />
+
+    <receiver
+        android:name="com.inmobi.commons.core.utilities.uid.ImIdShareBroadCastReceiver"
+        android:enabled="true"
+        android:exported="true"
+        >
+        <intent-filter>
+            <action android:name="com.inmobi.share.id"/>
+        </intent-filter>
+     </receiver>
 </manifest>
 ```
 
-## 2c. iOS Specific Steps
-Inside your application descriptor, add this to iOS plist:
+## 3b. iOS Specific Steps
+Inside your application descriptor, add this to iPhone additions part:
 
 ```xml
 <key>LSApplicationQueriesSchemes</key>
@@ -157,7 +253,7 @@ Inside your application descriptor, add this to iOS plist:
 
 You are now ready to use Tapdaq ANE in your project.
 
-## 3. Initialise Tapdaq
+## 4. Initialise Tapdaq
 
 ```actionscript
 // create a config
@@ -191,12 +287,12 @@ _tapdaq.addEventListener(TapdaqAdEvent.DID_VERIFY, onAdEvent);
 _tapdaq.addEventListener(TapdaqAdEvent.NOT_AVAILABLE, onAdEvent);
 _tapdaq.addEventListener(TapdaqAdEvent.ON_REJECTED, onAdEvent);
 
-_tapdaq.addEventListener(TapdaqNativeAdDataEvent.AD_DATA, onNativeAdData);	
+_tapdaq.addEventListener(TapdaqNativeAdDataEvent.AD_DATA, onNativeAdData);
 ```
 
 After the event `onTapdaqInitialized` is received you can load and display ads.
 
-## 4. Display an advert
+## 5. Display an advert
 
 To display an advert, please click on one of the following guides.
 
