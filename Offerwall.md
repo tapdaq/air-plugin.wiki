@@ -4,8 +4,9 @@
 
 - [1. Register a listener](#1-register-a-listener)
 - [2. Load the Offerwall](#2-load-the-offerwall)
-- [3. Show the Offerwall](#3-show-the-offerwall)
-- [4. Rewards](#4-rewards)
+- [3. Check the Offerwall Availability](#3-check-the-offerwall-availability)
+- [4. Show the Offerwall](#4-show-the-offerwall)
+- [5. Rewards](#5-rewards)
 
 The Offerwall is a full-screen visual that appears inside your application. IronSource is the only network that supports this ad unit.
 
@@ -27,11 +28,17 @@ First we have to load the Offerwall:
 ```actionscript
 Offerwall.getInstance().load();
 ```
+We should receive the `TapdaqEvent.DID_LOAD` event when it is loaded or check Offerwall availability.
 
-We should receive the `TapdaqEvent.DID_LOAD` event when it is loaded.
-You can check it also by calling `Offerwall.getInstance().isAvailable()` method.
+## 3. Check the Offerwall Availability
 
-## 3. Show the Offerwall
+After we loaded Offerwall we could check if it is available.
+
+```actionscript
+Offerwall.getInstance().isAvailable();
+```
+
+## 4. Show the Offerwall
 
 Now we could show Offerwall to user:
 
@@ -39,21 +46,22 @@ Now we could show Offerwall to user:
 Offerwall.getInstance().show();
 ```
 
-## 4. Rewards
+## 5. Rewards
 
 Offerwalls may provide users with rewards, in this case you will receive 'TapdaqEvent.DID_REWARD' event and
 `Reward` object as a data will be passed to the event.
 
 ```actionscript
 private function onTapdaqEvent(event:TapdaqEvent) : void {
-			switch (event.type){
-					case TapdaqEvent.DID_REWARD:
-							var reward : Reward = event.data;
-							var message = "Rewarded with " + reward.amount + " " + reward.name;
-							break;
-			}
+	switch (event.type){
+		case TapdaqEvent.DID_REWARD:
+			var reward : Reward = event.data;
+			var message = "Rewarded with " + reward.amount + " " + reward.name;
+			break;
+		}
 
-	logInConsole(message);
+		logInConsole(message);
+	}
 }
 ```
 
