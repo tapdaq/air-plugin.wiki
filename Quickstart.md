@@ -27,6 +27,9 @@ To compile your application with Tapdaq Air SDK you need to update your local Ai
 
 Just copy them from your iOS SDK and put under AIR_SDK_HOME/lib/aot/stub.
 
+XCode 9.0 has all SDK installed on this path:
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/
+
 ## 3. Installation
 
 Add required ANEs to your project.
@@ -41,16 +44,14 @@ For *iOS* version you need to add required Frameworks and Resources. Frameworks 
 and resourced should be placed at root folder.
 We could recommend to create the following folders structure in your project and add resources folder
 
-resources ---
-
-          Frameworks
+resources --- Frameworks
 
                   Framework1.framework
 
                   Framework2.Framework
 
-          Framework2.bundle
-          
+              Framework2.bundle
+
 
 ![How to add frameworks and resources to your project](images/image2.png)
 
