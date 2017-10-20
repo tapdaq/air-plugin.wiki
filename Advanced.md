@@ -7,10 +7,11 @@
 - [Banner ad sizes](#banner-ad-sizes)
 - [Native ad callbacks](#native-ad-callbacks)
 - [Native ad sizes](#native-ad-sizes)
+- [Offerwall callbacks](#offerwall-sizes)
 
 There are 3 types of events:
 
-- `TapdaqEvent` - base used for `DID_INITIALISE` event
+- `TapdaqEvent` - base used for `DID_INITIALISE` event and Offerwall events
 - `TapdaqAdEvent` - events for ads
 - `TapdaqNativeAdEvent` - event for native ad data
 
@@ -40,7 +41,7 @@ private function setupListeners() {
 }
 
 private function onAdEvent(event:TapdaqAdEvent):void {
-    
+
 }
 ```
 
@@ -54,7 +55,7 @@ private function setupListeners() {
   _tapdaq.addEventListener(TapdaqAdEvent.DID_FAIL_TO_LOAD, onAdEvent);
 }
 private function onAdEvent(event:TapdaqAdEvent):void {
-    
+
 }
 ```
 
@@ -66,7 +67,7 @@ private function setupListeners() {
   _tapdaq.addEventListener(TapdaqAdEvent.DID_VERIFY, onDidVerifyEvent);
 }
 private function onAdEvent(event:TapdaqAdEvent):void {
-    
+
 }
 
 private function onDidVerifyEvent(event:TapdaqVerifyAdEvent):void {
@@ -93,7 +94,7 @@ private function setupListeners() {
 }
 
 private function onNativeAdData(event:TapdaqNativeAdDataEvent):void {
-    
+
 }
 ```
 
@@ -122,6 +123,18 @@ private function onNativeAdData(event:TapdaqNativeAdDataEvent):void {
 | TDNativeAdType5x1Large   | 1800  | 360    |
 | TDNativeAdType5x1Medium  | 900   | 180    |
 | TDNativeAdType5x1Small   | 360   | 72     |
+
+
+## Offerwall callbacks
+
+There are only a few callbacks that works for Offerwall.
+
+`DID_LOAD` dispatches after Ad is loaded.
+`DID_SHOW` dispatches after Ad is shown.
+
+`DID_CLOSE` dispatches after Ad was closed.
+`DID_REWARD` dispatches after user is rewarded. It has an additional data in the event `Reward` which contains all related data.
+
 
 ## Need help?
 
