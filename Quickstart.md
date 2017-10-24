@@ -112,6 +112,9 @@ Inside your application descriptor, add this to android manifest additions:
         <!-- Cross Promo -->
         <activity android:name="com.tapdaq.sdk.TMInterstitialActivity" />
 
+        <!-- More Apps -->
+        <activity android:name="com.tapdaq.sdk.TMMoreAppsActivity"/>
+        
 	<!-- AdColony -->
         <activity android:name="com.adcolony.sdk.AdColonyInterstitialActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
