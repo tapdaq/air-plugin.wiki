@@ -17,7 +17,7 @@ var config:TapdaqConfig = new TapdaqConfig(APPLICATION_ID, CLIENT_KEY);
 
 // Setup the placements with ad types your app will use
 var placements:Array = [
-	new TapdaqPlacement([TapdaqCreativeType.SQUARE_SMALL],TapdaqPlacementTag.TDPTagMainMenu)
+	new Placement([TapdaqCreativeType.SQUARE_SMALL],PlacementTag.MAIN_MENU)
 ];
 
 // register placements in config
@@ -32,7 +32,7 @@ _tapdaq = Tapdaq.init(config);
 First we have to load the native ad:
 
 ```actionscript
-_tapdaq.loadNativeAd(TapdaqCreativeType.SQUARE_SMALL, TapdaqPlacementTag.TDPTagMainMenu);
+_tapdaq.loadNativeAd(TapdaqCreativeType.SQUARE_SMALL, PlacementTag.MAIN_MENU);
 ```
 
 We should receive the `TapdaqAdEvent.AD_LOADED` event
@@ -46,7 +46,7 @@ _tapdaq.addEventListener(TapdaqNativeAdDataEvent.AD_DATA, onNativeAdData);
 And we can get the native ad data:
 
 ```actionscript
-_tapdaq.getNativeAd(TapdaqCreativeType.SQUARE_SMALL, TapdaqPlacementTag.TDPTagMainMenu);
+_tapdaq.getNativeAd(TapdaqCreativeType.SQUARE_SMALL, PlacementTag.MAIN_MENU);
 ```
 
 ```actionscript
@@ -67,10 +67,10 @@ private function onNativeAdData(event:TapdaqNativeAdDataEvent):void {
 	_uiView.logInConsole("Ad::price " + event.nativeAd.price);
 	_uiView.logInConsole("Ad::title " + event.nativeAd.title);
 	_uiView.logInConsole("Ad::totalReviews " + event.nativeAd.totalReviews);
-	
-	
+
+
 	var nativeAd:TapdaqNativeAd = event.nativeAd;
-	
+
 }
 ```
 

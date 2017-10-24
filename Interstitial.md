@@ -17,7 +17,8 @@ var config:TapdaqConfig = new TapdaqConfig(APPLICATION_ID, CLIENT_KEY);
 
 // Setup the placements with ad types your app will use
 var placements:Array = [
-	new TapdaqPlacement([TapdaqCreativeType.STATIC_INTERSTITIAL],TapdaqPlacementTag.TDPTagMainMenu)
+	new Placement([TapdaqCreativeType.STATIC_INTERSTITIAL],PlacementTag.MAIN_MENU),
+	new Placement([TapdaqCreativeType.SQUARE_MEDIUM], "tray-position-1"),
 ];
 
 // register placements in config
@@ -27,12 +28,13 @@ config.withPlacementTagSupport(placements);
 _tapdaq = Tapdaq.init(config);
 ```
 
+You can use here 'PlacementTag' class with predefined tags or use your own tag names.
+
 ## 2. Load the interstitial
 
 Ads must be loaded before they can be shown, call the load method to do so. Provide placement tags to help select which network you want to use.
 
-You can use any of the default placement tags in the `TapdaqPlacementTag` or create custom ones using:
-`TapdaqPlacementTag.fromValue("custom_tag");`
+You can use any of the default placement tags in the `PlacementTag` or use custom ones.
 
 Make sure to add event listeners before loading:
 ```actionscript
@@ -44,7 +46,7 @@ For the full list of event listeners please see the [Events](https://github.com/
 Load the appropriate interstitial:
 
 ```actionscript
-_tapdaq.loadInterstitial(TapdaqAdType.STATIC_INTERSTITIAL, TapdaqPlacementTag.TDPTagMainMenu);
+_tapdaq.loadInterstitial(TapdaqAdType.STATIC_INTERSTITIAL, PlacementTag.MAIN_MENU);
 ```
 
 After `TapdaqAdEvent.AD_LOADED` event, the interstitial can be displayed.
@@ -54,7 +56,7 @@ After `TapdaqAdEvent.AD_LOADED` event, the interstitial can be displayed.
 After the interstitial is loaded, you can display the interstitial with the same placement tag:
 
 ```actionscript
-_tapdaq.showInterstitial(TapdaqAdType.STATIC_INTERSTITIAL, TapdaqPlacementTag.TDPTagMainMenu);
+_tapdaq.showInterstitial(TapdaqAdType.STATIC_INTERSTITIAL, PlacementTag.MAIN_MENU);
 ```
 
 In case an interstitial was not ready to display then not available event will be received:
