@@ -18,7 +18,7 @@ We need to register an Offerwall listener to get events when you work with Offer
 Offerwall.getInstance().addEventListener(TapdaqEvent.DID_LOAD,onTapdaqEvent);
 Offerwall.getInstance().addEventListener(TapdaqEvent.DID_SHOW,onTapdaqEvent);
 Offerwall.getInstance().addEventListener(TapdaqEvent.DID_CLOSE,onTapdaqEvent);
-Offerwall.getInstance().addEventListener(TapdaqEvent.DID_REWARD,onTapdaqEvent);
+Offerwall.getInstance().addEventListener(TapdaqEvent.DID_CUSTOM,onTapdaqEvent);
 ```
 
 ## 2. Load the Offerwall
@@ -48,19 +48,18 @@ Offerwall.getInstance().show();
 
 ## 5. Rewards
 
-Offerwalls may provide users with rewards, in this case you will receive 'TapdaqEvent.DID_REWARD' event and
-`Reward` object as a data will be passed to the event.
+Offerwalls may provide users with rewards, in this case you will receive 'TapdaqEvent.DID_CUSTOM' event and
+reward related information as a data will be passed to the event.
 
 ```actionscript
 private function onTapdaqEvent(event:TapdaqEvent) : void {
 	switch (event.type){
-		case TapdaqEvent.DID_REWARD:
-			var reward : Reward = event.data;
-			var message = "Rewarded with " + reward.amount + " " + reward.name;
+		case TapdaqEvent.DID_CUSTOM:
+			var rewardInfromation : Dictionary = event.data;
 			break;
 		}
 
-		logInConsole(message);
+		logInConsole("You received a reward!");
 	}
 }
 ```
