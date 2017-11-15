@@ -4,7 +4,8 @@
 
 - [1. Load the banner](#1-load-the-banner)
 - [2. Display the banner](#2-display-the-banner)
-- [3. Destroy the banner](#3-destroy-the-banner)
+- [3. Refresh Banner Event](#3-refresh-banner-event)
+- [4. Destroy the banner](#4-destroy-the-banner)
 
 Banner ads are added as a subview inside your application. Consumers of your app can tap the banner ad to interact with it.
 
@@ -56,7 +57,19 @@ bannerLayout.marginBottom = 50;
 _tapdaq.showBanner(bannerLayout);
 ```
 
-## 3. Destroy the banner
+## 3. Refresh Banner Event
+
+After the Banner is shown you can lister for `refresh` event. This event is generated every 30 seconds on each banner refresh.
+
+```actionscript
+_tapdaq.addEventListener(TapdaqAdEvent.DID_REFRESH, onAdEvent);
+
+private function onAdEvent(event:TapdaqAdEvent):void {
+  trace("Banner is refreshed!");
+}
+```
+
+## 4. Destroy the banner
 
 To hide the banner we can destroy it:
 
