@@ -112,6 +112,9 @@ Inside your application descriptor, add this to android manifest additions:
         <!-- Cross Promo -->
         <activity android:name="com.tapdaq.sdk.TMInterstitialActivity" />
 
+        <!-- More Apps -->
+        <activity android:name="com.tapdaq.sdk.TMMoreAppsActivity"/>
+        
 	<!-- AdColony -->
         <activity android:name="com.adcolony.sdk.AdColonyInterstitialActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
@@ -267,7 +270,7 @@ var config:TapdaqConfig = new TapdaqConfig(APPLICATION_ID, CLIENT_KEY);
 
 // Setup the placements with ad types your app will use
 var placements:Array = [
-	new TapdaqPlacement([TapdaqCreativeType.STATIC_INTERSTITIAL],TapdaqPlacementTag.TDPTagMainMenu)
+	new Placement([TapdaqCreativeType.STATIC_INTERSTITIAL],PlacementTag.MAIN_MENU)
 ];
 
 // register placements in config
@@ -307,6 +310,7 @@ To display an advert, please click on one of the following guides.
 - [[Rewarded Video]]
 - [[Banner]]
 - [[Native Ads]]
+- [[Offerwall]]
 
 You can test that each ad network has been integrated correctly by visiting the [[Debugging]] page.
 
