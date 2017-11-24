@@ -23,38 +23,29 @@ Banner ads are added as a subview inside your application. Consumers of your app
 
 ## 1. Load the banner
 
-Make sure you have a event listener before loading the banner
+First you need to set up event listeners for banner events you are interesting in:
 
 ```actionscript
-_tapdaq.addEventListener(TapdaqAdEvent.AD_LOADED, onAdEvent);
+Banner.getInstance().addEventListener(TapdaqEvent.DID_LOAD,onTapdaqEvent);
+Banner.getInstance().addEventListener(TapdaqEvent.DID_FAIL_LOAD,onTapdaqEvent);
+Banner.getInstance().addEventListener(TapdaqEvent.DID_CLOSE,onTapdaqEvent);
+Banner.getInstance().addEventListener(TapdaqEvent.DID_CLICK,onTapdaqEvent);
+Banner.getInstance().addEventListener(TapdaqEvent.DID_REFRESH,onTapdaqEvent);
 ```
 
 Before displaying we have to load the banner:
 
 ```actionscript
-_tapdaq.loadBanner(TapdaqBannerAdSize.STANDARD);
+Banner.getInstance().load(Banner.SIZE_STANDARD);
 ```
 
 ## 2. Display the banner
 
-You can customise the appearence of the banner using `TapdaqBannerLayout`
-and these properties:
+After banner is loaded we can display it. There are 2 different positions to show banners - at top and bottom of the screen.
+Depends on banner size it will automatically aligned.
 
 ```actionscript
-TapdaqBannerLayout.hAlign;
-TapdaqBannerLayout.vAlign;
-TapdaqBannerLayout.marginTop;
-TapdaqBannerLayout.marginLeft;
-TapdaqBannerLayout.marginBottom;
-TapdaqBannerLayout.marginRight;
-```
-
-After banner is loaded we can display it:
-
-```actionscript
-var bannerLayout:TapdaqBannerLayout = new TapdaqBannerLayout();
-bannerLayout.marginBottom = 50;
-_tapdaq.showBanner(bannerLayout);
+Banner.getInstance().show(Banner.POSITION_TOP);
 ```
 
 ## 3. Refresh Banner Event
@@ -62,19 +53,19 @@ _tapdaq.showBanner(bannerLayout);
 After the Banner is shown you can lister for `refresh` event. This event is generated every 30 seconds on each banner refresh.
 
 ```actionscript
-_tapdaq.addEventListener(TapdaqAdEvent.DID_REFRESH, onAdEvent);
+Banner.getInstance().addEventListener(TapdaqEvent.DID_REFRESH,onTapdaqEvent);
 
-private function onAdEvent(event:TapdaqAdEvent):void {
+private function onAdEvent(event:TapdaqEvent):void {
   trace("Banner is refreshed!");
 }
 ```
 
 ## 4. Destroy the banner
 
-To hide the banner we can destroy it:
+To hide the banner just call the `hide()` function:
 
 ```actionscript
-_tapdaq.destroyBanner();
+Banner.getInstance().hide();
 ```
 
 ## Need help?
