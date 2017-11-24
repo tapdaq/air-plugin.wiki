@@ -9,7 +9,6 @@
 - [3b. iOS Specific Steps](#3b-ios-specific-steps)
 - [4. Initialise Tapdaq](#4-initialise-tapdaq)
 - [5. Display an advert](#5-display-an-advert)
-- [6. Test project](#6-test-project)
 
 ## 1. Requirements
 
