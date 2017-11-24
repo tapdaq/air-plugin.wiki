@@ -4,9 +4,9 @@
 
 - [1. Requirements](#1-requirements)
 - [2. Preparing Air SDK](#2-preparing-air-sdk)
-- [3. Installation](#3-intallation)
-- [3a. Android Specific Steps](#3b-android-specific-steps)
-- [3b. iOS Specific Steps](32c-ios-specific-steps)
+- [3. Installation](#3-installation)
+- [3a. Android Specific Steps](#3a-android-specific-steps)
+- [3b. iOS Specific Steps](#3b-ios-specific-steps)
 - [4. Initialise Tapdaq](#4-initialise-tapdaq)
 - [5. Display an advert](#5-display-an-advert)
 - [6. Test project](#6-test-project)
@@ -14,22 +14,21 @@
 ## 1. Requirements
 
 Adobe Air SDK **23.0** or greater is required for Android applications
-and **27.0** for iOS applications.
-New version of Tapdaq Air SDK has new shared frameworks included into providing ANEs,
-so we require an Adobe Air SDK **27.0** to build projects.
+and **27.0** for iOS applications (Version 2.0.0+ has new shared frameworks included in ANEs).
 
 ## 2. Preparing Air SDK
 
-To compile your application with Tapdaq Air SDK you need to update your local Air SDK with the following frameworks:
+To compile your application with Tapdaq Air SDK you need to update your Air SDK with the following frameworks:
 - FileProvider.framework
 - FileProviderUI.framework
 - ISSurface.framework
 
-Just copy them from your iOS SDK and put under AIR_SDK_HOME/lib/aot/stub.
+To do so, copy them from your iOS SDK and put under AIR_SDK_HOME/lib/aot/stub.
 
-XCode 9.0 has all SDK installed on this path:
+```
+XCode 9.0 Frameworks located here:
 /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/
-
+```
 ## 3. Installation
 
 Add required ANEs to your project.
