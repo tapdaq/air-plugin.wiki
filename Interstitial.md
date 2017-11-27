@@ -38,7 +38,7 @@ You can use any of the default placement tags in the `PlacementTag` or use custo
 
 Make sure to add event listeners before loading:
 ```actionscript
-_tapdaq.addEventListener(TapdaqAdEvent.DID_LOAD, onAdEvent);
+_tapdaq.addEventListener(TapdaqAdEvent.AD_LOADED, onAdEvent);
 _tapdaq.addEventListener(TapdaqAdEvent.DID_FAIL_LOAD, onAdEvent);
 ```
 
