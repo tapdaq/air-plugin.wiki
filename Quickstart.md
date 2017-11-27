@@ -32,7 +32,7 @@ XCode 9.0 Frameworks located here:
 
 Add required ANEs to your project.
 
-![How to add ANEs to your project](images/image1.png)
+![How to add ANEs to your project](https://storage.googleapis.com/tapdaq-site-assets/docs/air/Quickstart-Installation-ANEs.png)
 
 ### Android
 **TapdaqGoogle** contains Google Play Services libraries, if included elsewhere, this can be omitted, it contains:
@@ -64,7 +64,7 @@ Resources>[Place .bundles here]
 Resources>Frameworks>[Place .frameworks here]
 ```
 
-![How to add frameworks and resources to your project](images/image2.png)
+![How to add frameworks and resources to your project](https://storage.googleapis.com/tapdaq-site-assets/docs/air/Quickstart-Installation-Frameworks.png)
 
 *Tapjoy* network requires both - framework and resources bundle.
 
