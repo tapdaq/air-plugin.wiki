@@ -1,4 +1,4 @@
-# Native Ads
+# Offerwall
 
 #### Contents
 
@@ -22,7 +22,6 @@ var config:TapdaqConfig = new TapdaqConfig(APPLICATION_ID, CLIENT_KEY);
 
 // Setup the placements with ad types your app will use
 var placements:Array = [
-	//only for iOS platform at the moment
 	placements.push(new Placement([TapdaqCreativeType.OFFERWALL]));
 ];
 
