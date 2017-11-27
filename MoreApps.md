@@ -4,9 +4,9 @@
 
 - [1. Register the placement tags](#1-register-the-placement-tags)
 - [2. Configure event listeners](#2-configure-event-listeners)
-- [3. Load The More Apps](#3-load-the-more-apps)
-- [4. Check The More Apps Availability](#3-check-the-more-apps-availability)
-- [5. Show The More Apps](#4-show-the-more-apps)
+- [3. Load More Apps](#3-load-more-apps)
+- [4. Check More Apps Availability](#4-check-more-apps-availability)
+- [5. Show More Apps](#5-show-more-apps)
 
 
 The More Apps unit presents a list of your promoted applications to your users in the form of a popup.
@@ -21,14 +21,12 @@ We need to register placement tags in Tapdaq config first.
 ```actionscript
 var config:TapdaqConfig = new TapdaqConfig(<applicationID>, <clientKey>);
 var placements:Array = [
-	new Placement([TapdaqCreativeType.REWARDED_VIDEO_INTERSTITIAL],PlacementTag.GAME_OVER),
-	new Placement([TapdaqCreativeType.INTERSTITIAL_PORTRAIT, TapdaqCreativeType.SQUARE_LARGE],PlacementTag.MAIN_MENU),
-					new Placement([TapdaqCreativeType.SQUARE_MEDIUM], "tray-position-1"),
-					new Placement([TapdaqCreativeType.SQUARE_MEDIUM], "tray-position-2"),
-					new Placement([TapdaqCreativeType.SQUARE_MEDIUM], "tray-position-3"),
-					new Placement([TapdaqCreativeType.SQUARE_MEDIUM], "tray-position-4"),
-					new Placement([TapdaqCreativeType.SQUARE_MEDIUM], "tray-position-5"),
-					new Placement([TapdaqCreativeType.SQUARE_MEDIUM], "tray-position-backfill")
+	new Placement([TapdaqCreativeType.SQUARE_MEDIUM], "tray-position-1"),
+	new Placement([TapdaqCreativeType.SQUARE_MEDIUM], "tray-position-2"),
+	new Placement([TapdaqCreativeType.SQUARE_MEDIUM], "tray-position-3"),
+	new Placement([TapdaqCreativeType.SQUARE_MEDIUM], "tray-position-4"),
+	new Placement([TapdaqCreativeType.SQUARE_MEDIUM], "tray-position-5"),
+	new Placement([TapdaqCreativeType.SQUARE_MEDIUM], "tray-position-backfill")
 	];
 config.withPlacementTagSupport(placements);
 _tapdaq = Tapdaq.init(config);
@@ -47,7 +45,7 @@ MoreApps.getInstance().addEventListener(TapdaqEvent.DID_SHOW,onTapdaqEvent);
 MoreApps.getInstance().addEventListener(TapdaqEvent.DID_CLOSE,onTapdaqEvent);
 ```
 
-## 3. Load The More Apps
+## 3. Load More Apps
 
 Now we could load More Apps content. We recommend to load it once the Tapdaq SDK has initialised.
 
@@ -60,22 +58,22 @@ MoreApps.getInstance().load(moreAppsConfig);
 
 We should receive the `TapdaqEvent.DID_LOAD` event when it is loaded or we could check More Apps availability flag.
 
-`MoreAppsConfig` is a class we could use to setup More Apps.
+`MoreAppsConfig` is a class we use to setup More Apps.
 
-## 4. Check The More Apps Availability
+## 4. Check More Apps Availability
 
 After we loaded More Apps we could check if it is available.
 
 ```actionscript
-OfferMoreAppswall.getInstance().isAvailable();
+MoreApps.getInstance().isAvailable();
 ```
 
-## 4. Show The  More Apps
+## 5. Show More Apps
 
 Now we could show More Apps to user:
 
 ```actionscript
-More Apps.getInstance().show();
+MoreApps.getInstance().show();
 ```
 
 ## Need help?
