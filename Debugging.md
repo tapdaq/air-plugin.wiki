@@ -1,4 +1,4 @@
-# Installation of the Android SDK
+# Debugging
 
 #### Contents
 
@@ -12,7 +12,6 @@ To start the Tapdaq debugger:
 ```actionscript
 _tapdaq.startDebugger();
 ```
-*NOTE: This is currently only available on Android*
 
 ## 2. Adding test devices
 

@@ -9,7 +9,7 @@
 Interstitials are full-screen visuals that appear inside your application.
 
 ## 1. Register a placement tag
-To begin preparations for displaying an interstitial, go back to your initialisation code where you had setup the Tapdaq SDK, and add modify it to look like this:
+To begin preparations for displaying an interstitial, go back to your initialisation code where you had setup the Tapdaq SDK, and register *STATIC_INTERSTITIAL* and placement tags like this:
 
 ```actionscript
 // create a config
@@ -18,7 +18,7 @@ var config:TapdaqConfig = new TapdaqConfig(APPLICATION_ID, CLIENT_KEY);
 // Setup the placements with ad types your app will use
 var placements:Array = [
 	new Placement([TapdaqCreativeType.STATIC_INTERSTITIAL],PlacementTag.MAIN_MENU),
-	new Placement([TapdaqCreativeType.SQUARE_MEDIUM], "tray-position-1"),
+	new Placement([TapdaqCreativeType.STATIC_INTERSTITIAL],PlacementTag.GAME_OVER)
 ];
 
 // register placements in config
@@ -39,6 +39,7 @@ You can use any of the default placement tags in the `PlacementTag` or use custo
 Make sure to add event listeners before loading:
 ```actionscript
 _tapdaq.addEventListener(TapdaqAdEvent.AD_LOADED, onAdEvent);
+_tapdaq.addEventListener(TapdaqAdEvent.DID_FAIL_LOAD, onAdEvent);
 ```
 
 For the full list of event listeners please see the [Events](https://github.com/tapdaq/air-extension/wiki/Events) page.
