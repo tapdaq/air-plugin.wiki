@@ -1,5 +1,5 @@
 # Installation of the AIR SDK
-
+<!-- <skip> -->
 #### Contents
 
 - [1. Requirements](#1-requirements)
@@ -9,6 +9,7 @@
 - [3b. iOS Specific Steps](#3b-ios-specific-steps)
 - [4. Initialise Tapdaq](#4-initialise-tapdaq)
 - [5. Display an advert](#5-display-an-advert)
+<!-- </skip> -->
 
 ## 1. Requirements
 
