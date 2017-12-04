@@ -1,5 +1,5 @@
 # Offerwall
-
+<!-- <skip> -->
 #### Contents
 
 - [1. Register a placement tag](#1-register-a-placement-tag)
@@ -8,6 +8,7 @@
 - [4. Check The Offerwall Availability](#4-check-the-offerwall-availability)
 - [5. Show The Offerwall](#5-show-the-offerwall)
 - [6. Rewards](#6-rewards)
+<!-- </skip> -->
 
 The Offerwall is a full-screen visual that appears inside your application. IronSource is the only network that supports this ad unit.
 
