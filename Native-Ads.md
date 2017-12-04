@@ -1,11 +1,12 @@
 # Native Ads
-
+<!-- <skip> -->
 #### Contents
 
 - [1. Register a placement tag](#1-register-a-placement-tag)
 - [2. Load the native ad](#2-load-the-native-ad)
 - [3. Get the native ad](#3-get-the-native-ad)
 - [4. Sending the impression and click](#4-sending-the-impression-and-click)
+<!-- </skip> -->
 
 ## 1. Register a placement tag
 
