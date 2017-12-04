@@ -1,11 +1,12 @@
 # Banner
-
+<!-- <skip> -->
 #### Contents
 
 - [1. Load the banner](#1-load-the-banner)
 - [2. Display the banner](#2-display-the-banner)
 - [3. Refresh Banner Event](#3-refresh-banner-event)
 - [4. Destroy the banner](#4-destroy-the-banner)
+<!-- </skip> -->
 
 Banner ads are added as a subview inside your application. Consumers of your app can tap the banner ad to interact with it.
 
