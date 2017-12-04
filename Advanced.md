@@ -1,5 +1,5 @@
 # Advanced
-
+<!-- <skip> -->
 #### Contents
 
 - [General callbacks](#general-callbacks)
@@ -8,6 +8,7 @@
 - [Native ad callbacks](#native-ad-callbacks)
 - [Native ad sizes](#native-ad-sizes)
 - [Offerwall callbacks](#offerwall-sizes)
+<!-- </skip> -->
 
 There are 3 types of events:
 
