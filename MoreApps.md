@@ -1,5 +1,5 @@
 # More Apps
-
+<!-- <skip> -->
 #### Contents
 
 - [1. Register the placement tags](#1-register-the-placement-tags)
@@ -7,7 +7,7 @@
 - [3. Load More Apps](#3-load-more-apps)
 - [4. Check More Apps Availability](#4-check-more-apps-availability)
 - [5. Show More Apps](#5-show-more-apps)
-
+<!-- </skip> -->
 
 The More Apps unit presents a list of your promoted applications to your users in the form of a popup.
 
