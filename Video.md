@@ -1,10 +1,11 @@
 # Video
-
+<!-- <skip> -->
 #### Contents
 
 - [1. Register a placement tag](#1-register-a-placement-tag)
 - [2. Load the interstitial](#2-load-the-interstitial)
 - [3. Display the interstitial](#3-display-the-interstitial)
+<!-- </skip> -->
 
 Interstitials are full-screen visuals that appear inside your application.
 
