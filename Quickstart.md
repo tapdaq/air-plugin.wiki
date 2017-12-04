@@ -77,17 +77,19 @@ Inside your application descriptor specify ANEs your added to the project
 <extensions>
     <extensionID>com.tapdaq.airsdk</extensionID>
     <extensionID>com.tapdaq.airsdk.google</extensionID>
-    <extensionID>com.tapdaq.airsdk.admob</extensionID>
-    <extensionID>com.tapdaq.airsdk.chartboost</extensionID>
-    <extensionID>com.tapdaq.airsdk.applovin</extensionID>
     <extensionID>com.tapdaq.airsdk.adcolony</extensionID>
+    <extensionID>com.tapdaq.airsdk.admob</extensionID>
+    <extensionID>com.tapdaq.airsdk.applovin</extensionID>
+    <extensionID>com.tapdaq.airsdk.chartboost</extensionID>
+    <extensionID>com.tapdaq.airsdk.fan</extensionID>
     <extensionID>com.tapdaq.airsdk.hyprmx</extensionID>
     <extensionID>com.tapdaq.airsdk.inmobi</extensionID>
     <extensionID>com.tapdaq.airsdk.ironsource</extensionID>
+    <extensionID>com.tapdaq.airsdk.mopub</extensionID>
+    <extensionID>com.tapdaq.airsdk.receptiv</extensionID>
+    <extensionID>com.tapdaq.airsdk.tapjoy</extensionID>
     <extensionID>com.tapdaq.airsdk.unity</extensionID>
     <extensionID>com.tapdaq.airsdk.vungle</extensionID>
-    <extensionID>com.tapdaq.airsdk.tapjoy</extensionID>
-    <extensionID>com.tapdaq.airsdk.fan</extensionID>
 </extensions>
 ```
 
@@ -100,7 +102,7 @@ Inside your application descriptor, add this to android manifest additions:
     <!-- Required by Tapdaq -->
     <uses-permission android:name="android.permission.INTERNET" />
 
-    <!-- Optional for Tapdaq -->
+    <!-- Optional for Tapdaq. Required for Mediation Networks -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
 
@@ -198,6 +200,30 @@ Inside your application descriptor, add this to android manifest additions:
 		android:hardwareAccelerated="true"
 		android:theme="@android:style/Theme.Translucent" />
 
+	<!-- MoPub -->
+	<activity android:name="com.mopub.mobileads.MoPubActivity" android:configChanges="keyboardHidden|orientation|screenSize"/>
+	<activity android:name="com.mopub.mobileads.MraidActivity" android:configChanges="keyboardHidden|orientation|screenSize"/>
+	<activity android:name="com.mopub.common.MoPubBrowser" android:configChanges="keyboardHidden|orientation|screenSize"/>
+	<activity android:name="com.mopub.mobileads.MraidVideoPlayerActivity" android:configChanges="keyboardHidden|orientation|screenSize"/>
+	<activity android:name="com.mopub.mobileads.RewardedMraidActivity" android:configChanges="keyboardHidden|orientation|screenSize"/>
+	
+	<!-- Receptiv -->
+	<activity
+            android:name="com.mediabrix.android.service.AdViewActivity"
+            android:configChanges="orientation|screenSize|keyboard"
+            android:hardwareAccelerated="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" >
+        </activity>
+        <activity
+            android:name="com.mediabrix.android.service.ClickOutActivity"
+            android:configChanges="orientation|screenSize|keyboard"
+            android:hardwareAccelerated="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" >
+        </activity>
+        <service
+            android:name="com.mediabrix.android.service.MediaBrixService" >
+        </service>
+	
 	<!-- Tapjoy -->
 	<activity
 		android:name="com.tapjoy.TJAdUnitActivity"
