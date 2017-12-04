@@ -6,7 +6,7 @@
 - [2. Load the interstitial](#2-load-the-interstitial)
 - [3. Display the interstitial](#3-display-the-interstitial)
 - [4. Reward the user](#4-reward-the-user)
-<!-- <skip> -->
+<!-- </skip> -->
 
 Interstitials are full-screen visuals that appear inside your application.
 
