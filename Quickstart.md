@@ -281,6 +281,13 @@ Inside your application descriptor, add this to iPhone additions part:
 <dict>
     <key>NSAllowsArbitraryLoads</key>
     <true/>
+	
+    <!-- Required for AdMob -->
+    <key>NSAllowsArbitraryLoadsInWebContent</key>
+    <true/>
+    <key>NSAllowsArbitraryLoadsForMedia</key>
+    <true/>
+	
     <key>NSExceptionDomains</key>
     <dict>
         <key>localhost</key>
@@ -301,6 +308,16 @@ Inside your application descriptor, add this to iPhone additions part:
         </dict>
     </dict>
 </dict>
+
+<!-- Required Permissions for AdColony -->
+<key>NSCalendarsUsageDescription</key>
+<string>Ad networks may require it</string>
+<key>NSPhotoLibraryUsageDescription</key>
+<string>Ad networks may require it</string>
+<key>NSMotionUsageDescription</key>
+<string>Some ad content may require access to accelerometer for interactive ad experience</string>
+<key>NSCameraUsageDescription</key>
+<string>Some ad content may access camera to take picture</string>
 ```
 
 You are now ready to use Tapdaq ANE in your project.
